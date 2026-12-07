@@ -45,6 +45,13 @@ html[data-theme="dark"] .topnav{background:rgba(12,22,30,.9)}html[data-theme="da
 @media(max-width:620px){.project-card.has-image{grid-template-columns:1fr;gap:10px}.project-card.has-image .project-thumb,.project-card.has-image .project-kind,.project-card.has-image>div:last-child{grid-column:1;grid-row:auto}.project-thumb{aspect-ratio:16/9}}
 @media(max-width:480px){.brand{font-size:14px}.tab-button{font-size:13px;padding:14px}.education-card{grid-template-columns:1fr;text-align:center}.school-mark{margin:auto}.education-topline{justify-content:center}.hero{height:auto;max-height:none;min-height:620px;background-size:cover;background-position:58% center}.hero-inner{height:auto;min-height:620px}.hero h1{font-size:30px}.role{font-size:16px}.section{margin-bottom:54px}.section-head h2{font-size:23px}.about-copy,.now-card{padding:21px}.project-card{padding:20px}.socials{gap:8px}}
 .hero{height:auto;max-height:none;background-image:none;background-color:var(--wash)}.hero-inner{height:auto}html[data-theme="dark"] .hero:after{display:none}
+.project-preview{width:min(950px,95vw);height:min(86dvh,850px);max-height:92dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.project-preview[open]{display:flex;flex-direction:column}
+.project-preview::backdrop{background:rgba(14,29,41,.56)}
+.preview-tools{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.preview-tools a{font-size:14px}.preview-tools button{width:40px;height:40px;border:0;border-radius:50%;background:var(--wash);color:var(--ink);font:24px/1 sans-serif;cursor:pointer}
+.project-preview iframe{flex:1;width:100%;min-height:0;border:0}
+body:has(.project-preview[open]){overflow:hidden}
 </style>
 </head>
 <body data-lang="en">
@@ -211,6 +218,9 @@ html[data-theme="dark"] .topnav{background:rgba(12,22,30,.9)}html[data-theme="da
 </main>
 
 <footer class="footer">© 2026 Xiaobing Ma · <a href="https://github.com/Geezer565" target="_blank" rel="noreferrer">GitHub</a></footer>
+<dialog class="project-preview" aria-label="Project details">
+  <div class="preview-tools"><a id="preview-page"><span class="lang-en">Open full page ↗</span><span class="lang-zh">打开完整页面 ↗</span></a><button id="preview-close" type="button" autofocus aria-label="Close">×</button></div>
+</dialog>
 <script>
 (function(){
   var body=document.body;
@@ -258,9 +268,52 @@ html[data-theme="dark"] .topnav{background:rgba(12,22,30,.9)}html[data-theme="da
       showTab(buttons[next].dataset.tab,true);
     });
   });
-  document.querySelectorAll(".project-card[data-detail]").forEach(function(card){
-    card.addEventListener("click",function(event){if(event.target.closest("a"))return;window.location.href=card.dataset.detail;});
-    card.addEventListener("keydown",function(event){if((event.key==="Enter"||event.key===" ")&&!event.target.closest("a")){event.preventDefault();window.location.href=card.dataset.detail;}});
+  const preview = document.querySelector(".project-preview");
+  const closePreview = document.getElementById("preview-close");
+  let opener;
+  function openProject(path, trigger) {
+    if (!preview.showModal) { location.href = path; return; }
+    opener = trigger;
+    const zh = body.dataset.lang === "zh";
+    const frame = document.createElement("iframe");
+    frame.title = preview.ariaLabel = zh ? "项目详情" : "Project details";
+    closePreview.ariaLabel = zh ? "关闭项目详情" : "Close project details";
+    document.getElementById("preview-page").href = path;
+    frame.addEventListener("load", function() {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.querySelector("main")) return;
+      doc.body.dataset.lang = body.dataset.lang;
+      doc.documentElement.lang = document.documentElement.lang;
+      doc.documentElement.dataset.theme = currentTheme();
+      doc.querySelectorAll(".topbar, footer").forEach(el => el.style.display = "none");
+      doc.addEventListener("keydown", event => {
+        if (event.key === "Escape") { event.preventDefault(); preview.close(); }
+      });
+      document.getElementById("preview-page").href = doc.URL;
+    });
+    frame.src = path;
+    preview.append(frame);
+    preview.showModal();
+  }
+  closePreview.onclick = () => preview.close();
+  preview.addEventListener("close", () => {
+    preview.querySelector("iframe")?.remove();
+    opener?.focus({preventScroll:true});
+  });
+  document.querySelectorAll(".project-card[data-detail]").forEach(card => {
+    card.querySelector(".detail-link")?.setAttribute("aria-haspopup","dialog");
+    card.addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || (link && !link.matches(".detail-link,[data-preview]"))) return;
+      event.preventDefault();
+      openProject(link?.href || card.dataset.detail, link || card);
+    });
+    card.addEventListener("keydown", event => {
+      if (event.target === card && ["Enter"," "].includes(event.key)) {
+        event.preventDefault();
+        openProject(card.dataset.detail, card);
+      }
+    });
   });
   showTab(location.hash.slice(1)||"about",false);
 })();
