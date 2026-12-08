@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadrotor tracking with time-varying mass · Xiaobing Ma</title>
+  <link rel="stylesheet" href="../project.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
+</head>
+<body data-lang="en">
+  <header class="topbar"><div class="topbar-inner">
+    <a class="back" href="../../#projects">← <span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+    <div class="controls"><button class="control" id="themeToggle" aria-label="Switch theme">☾</button><button class="control" id="langToggle">中文</button></div>
+  </div></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><span class="lang-zh">会议论文 · 投稿中</span><span class="lang-en">Conference manuscript · Submitted</span></p>
+      <h1><span class="lang-zh">载重变化下的四旋翼轨迹跟踪</span><span class="lang-en">Quadrotor tracking under changing loads</span></h1>
+      <p class="lead lang-zh">四旋翼在飞行中改变载重后，维持高度和沿航线加速所需的推力也会改变。我们研究飞机能否根据自身的运动修正对载重的估计，并随之调整推力。</p>
+      <p class="lead lang-en">When a quadrotor’s load changes, so does the thrust it needs to hold altitude and accelerate along a path. We study how its motion can help the controller estimate the changing load and adjust thrust in flight.</p>
+    </section>
+    <section class="section">
+      <h2><span class="lang-zh">如何观察跟踪表现</span><span class="lang-en">Evaluating tracking in simulation</span></h2>
+      <p class="lang-zh">我们在仿真中观察悬停和曲线飞行两种情况：飞机能否守住高度、能否沿预定航线转弯，以及修正偏差时需要怎样调整控制力矩。</p>
+      <p class="lang-en">In hover and curved-path simulations, we examine how closely the aircraft holds altitude and follows its route, alongside the torque adjustments needed to correct deviations.</p>
+    </section>  </main>
+  <script src="../project.js"></script>
+</body>
+</html>
