@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="原作者 qiyang · 从 0 到第一篇顶会，涵盖科研准备、会议选择、选题、研究、论文写作与 Rebuttal。仅供学习交流。">
+<meta name="author" content="qiyang">
+<meta property="og:title" content="大一本科生AI顶会指南">
+<meta property="og:description" content="原作者 qiyang · 从 0 到第一篇顶会 · 仅供学习交流">
+<meta property="og:type" content="article">
+<title>大一本科生AI顶会指南 · 仅供学习交流</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23203936'/%3E%3Ccircle cx='21' cy='11' r='6' fill='%23ec8559'/%3E%3Cpath fill='%23fff9eb' d='M3 25 14 8l7 11 4-4 5 10Z'/%3E%3C/svg%3E">
+<script>
+const root=document.documentElement, key="ai-guide-v1:";
+function getPref(k){try{return localStorage.getItem(key+k)}catch{}}
+function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
+root.dataset.mode=getPref('mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+root.style.setProperty('--adjust',(Number(getPref('adjust'))||0)+'px');
+root.classList.add('js');
+</script>
+<style>
+:root {
+ color-scheme:light; --bg:#faf9f4; --ink:#193331; --text:#2d3735; --sub:#5f6c67;
+ --muted:#667470; --rule:#d8ddd5; --accent:#af4626; --sun:#db6941; --soft:#eeefe7;
+ --tint:#e0e5dc; --level:#335853; --stone:#a3b3a9;
+ --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong","SimSun",serif;
+ --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+ --bar:68px; --base:17.5px; --adjust:0px;
+}
+:root[data-mode="dark"] {
+ color-scheme:dark; --bg:#15211f; --ink:#ecf0e4; --text:#d4ddd6; --sub:#b6c4bd;
+ --muted:#abbeb7; --rule:#374b46; --accent:#ff9b71; --sun:#e78155; --soft:#233530;
+ --tint:#263b36; --level:#a3c0b8; --stone:#73968a;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol,ul{margin:0;padding:0}
+html{overflow-anchor:none;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#edaa79;color:#202726}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+a:hover,.reading a:hover b{color:var(--accent)}
+button{background:none;color:inherit;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;width:40px;height:40px;border-radius:7px}
+button:hover{color:var(--accent);background:var(--soft)}
+button:disabled{opacity:.4;cursor:default;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button svg,.reading svg,.back svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.skip{position:fixed;top:-120px;left:16px;z-index:30;padding:12px 18px;background:var(--bg)}
+.skip:focus{top:12px}
+.shell{margin:auto;width:min(1100px,90%)}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--rule);background:var(--bg)}
+.bar,.brand,.tools,.size,.byline,footer,.back,.navtitle{display:flex;align-items:center}
+.bar,footer,.navtitle{justify-content:space-between}
+.bar{height:var(--bar);color:var(--ink)}
+.brand{gap:12px;font:bold 18px/1.2 var(--serif);letter-spacing:.045em}
+.tools,.navtitle button,nav li button{display:none}
+.js .tools,.js nav li button{display:flex}
+.size{position:relative;margin-right:13px;padding-right:13px;font:500 16px/1 Georgia,serif}
+.size span{font:15px/1 Arial,sans-serif;padding-left:1px}
+#larger{font-size:20px}
+.size:after,.byline>span+span:before{content:"";position:absolute;top:50%;height:16px;transform:translateY(-50%);right:0;background:var(--rule);width:1px}
+#menu,[data-mode=dark] .moon,[data-mode=light] .sun{display:none}
+.progress{position:absolute;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--sun)}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(240px,22vw,286px);border-bottom:1px solid var(--rule);isolation:isolate}
+.intro{position:relative;z-index:1;padding:40px 0 43px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--accent);font:600 14px/1.5 var(--sans);letter-spacing:.13em}
+.kicker:before{content:"";width:28px;height:2px;background:currentColor}
+h2,h3{scroll-margin-top:calc(var(--bar) + 28px)}
+h1,h2,h3{color:var(--ink);text-wrap:pretty}
+h1{font:800 clamp(39px,4.15vw,54px)/1.34 var(--serif);margin:13px 0 22px;letter-spacing:.012em}
+h1 span{margin:0 .1em;font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+.byline{color:var(--sub);font-size:14px;line-height:1.55;flex-wrap:wrap;gap:8px 0}
+.byline b,footer strong{color:var(--ink);font-weight:600}
+.byline b,footer strong span{margin-left:5px}
+.byline>span+span{position:relative;margin-left:19px;padding-left:19px;color:var(--accent)}
+.byline>span+span:before{left:0;height:14px;background:var(--stone)}
+.landscape{position:absolute;right:0;bottom:0;width:48%;max-height:100%;z-index:-1;pointer-events:none}
+.layout{display:grid;grid-template-columns:clamp(250px,22vw,265px) minmax(0,744px);gap:clamp(42px,6.2vw,84px);padding:49px 0 74px;align-items:start}
+nav{position:sticky;top:calc(var(--bar) + 32px);max-height:calc(100vh - var(--bar) - 60px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.navtitle{font-size:14px;letter-spacing:.16em;color:var(--sub);font-weight:600;padding:8px 0 18px;line-height:1.6}
+.navtitle:after{content:"";flex:1;height:1px;background:var(--rule);margin:0 15px 0 18px}
+ol,ul{list-style:none}
+nav ol{position:relative;border-left:1px solid var(--rule);margin-left:1px}
+nav li>div{display:flex;align-items:center}
+nav a{display:flex;align-items:baseline;font-size:14px;line-height:1.65;color:var(--sub);position:relative}
+nav div>a{padding:10px 0 10px 14px;flex:1;gap:9px}
+nav div>a:before{content:attr(data-num);font:italic 14px/1.4 Georgia,serif;color:var(--muted)}
+nav div>a[aria-current]{font-weight:600;color:var(--accent)}
+nav div>a[aria-current]:before{color:inherit}
+nav div>a[aria-current]:after{content:"";position:absolute;left:-2px;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--sun)}
+nav li button{width:32px;height:34px;color:var(--muted)}
+nav li button svg{width:16px;height:16px}
+nav [aria-expanded="true"] svg{transform:rotate(180deg)}
+nav ul a{padding:5px 4px 5px 40px;font-size:13px}
+nav ul a[aria-current]{color:var(--accent)}
+nav ul{padding-bottom:8px}
+article{min-width:0;font-size:calc(var(--base) + var(--adjust));line-height:1.98;letter-spacing:.012em;overflow-wrap:anywhere;line-break:strict;text-autospace:normal}
+h2{display:flex;align-items:baseline;gap:18px;font:750 1.78em/1.45 var(--serif);letter-spacing:.045em;margin-bottom:.63em}
+h2:before{content:attr(data-num);font:italic .77em/1.3 Georgia,serif;color:var(--accent);letter-spacing:.01em}
+article p+p{margin-top:1.13em}
+section+section{border-top:1px solid var(--rule);margin-top:2.65em;padding-top:2.35em}
+h3{font:700 1.25em/1.55 var(--serif);margin:1.85em 0 .65em;letter-spacing:.02em}
+strong,.months b,.reading b{font-weight:600;color:var(--ink)}
+.draft{color:var(--sub);font:italic 1em/1.6 Georgia,serif}
+.subtitle{color:var(--sub);font-family:var(--serif);letter-spacing:.08em}
+.months{border-top:1px solid var(--rule);margin-top:1.5em}
+.months div{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);font-size:0}
+.months span{font-size:calc(var(--base) + var(--adjust) - 1px);padding:.55em .35em;color:var(--sub)}
+.months b{margin-right:.45em}
+.reading{margin-top:1.4em;border-top:1px solid var(--rule)}
+.reading li{border-bottom:1px solid var(--rule)}
+.reading a{display:flex;align-items:center;justify-content:space-between;line-height:1.65;gap:18px;font:normal 1.03em/1.65 Georgia,var(--serif);padding:.78em 0}
+.reading svg{width:17px;height:17px;color:var(--accent)}
+p.step{margin-top:1.75em}
+p.step strong{color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding:36px 0 50px;gap:18px;font-size:14px;color:var(--sub)}
+footer p{margin-top:6px;font-size:13px}
+.back{gap:8px;white-space:nowrap}
+.back svg{width:16px;height:16px}
+@media(max-width:1050px){.shell{width:92%}.layout{gap:36px}.landscape{width:47%}}
+@media(max-width:900px){
+ :root{--bar:60px;--base:17px}
+ .shell{width:min(90%,730px)}
+ .hero{min-height:226px}
+ .landscape{width:45%}
+ h1{font-size:clamp(29px,4.4vw,36px)}
+ .layout{display:block;padding:36px 0 50px}
+ nav{position:static;margin-bottom:30px}
+ .js #menu{display:flex;gap:5px;width:auto;margin-left:10px;padding:0 5px;font-size:14px}
+ .js nav{display:none}
+ .js nav.open{display:block;position:fixed;z-index:12;top:0;right:0;height:100%;width:min(88vw,360px);background:var(--bg);padding:15px 22px 36px;max-height:100dvh;margin:0;box-shadow:-12px 0 30px #06181719}
+ .js .navtitle button{display:flex;order:2}
+ #shade{position:fixed;inset:0;z-index:10;background:#0d211f60}
+ html.drawer{overflow:hidden}
+ nav div>a{font-size:16px;padding-block:13px}
+ nav ul a{font-size:14px;padding-block:9px}
+ nav li button{width:42px;height:42px}
+ nav li button svg{width:20px;height:20px}
+}
+@media(max-width:650px){
+ :root{--bar:56px;--base:16.5px}
+ .shell{width:calc(100% - 40px)}
+ .brand{font-size:15px;gap:7px;letter-spacing:.01em}
+ .brand svg{width:27px;height:28px}
+ .size{margin-right:4px;padding-right:4px}
+ .tools button{width:34px}
+ .js #menu{margin-left:6px;padding:0;gap:4px;font-size:13px}
+ .hero{min-height:0;display:block;padding-bottom:calc(32.55vw + 2px)}
+ .intro{padding:33px 0 0}
+ .kicker{font-size:12px;gap:8px}
+ .kicker:before{width:22px}
+ h1{font-size:clamp(23px,7.98vw,40px);margin:10px 0 15px;letter-spacing:0}
+ .byline{font-size:13px}
+ .byline>span+span{margin-left:12px;padding-left:12px}
+ .byline b{margin-left:3px}
+ .landscape{width:77%;right:0}
+ .layout{padding-top:30px}
+ h2{gap:12px;font-size:1.49em;letter-spacing:.015em}
+ h2:before{font-size:.8em}
+ article{line-height:1.94;letter-spacing:.005em}
+ h3{font-size:1.19em}
+ .months span{padding:.65em .1em;font-size:calc(var(--base) + var(--adjust) - 2px);text-align:center}
+ .months b{display:block;margin:0;line-height:1.3}
+ footer{align-items:start;font-size:13px;padding:28px 0 40px;flex-wrap:wrap}
+ .reading a{font-size:1em}
+}
+@media(max-width:380px){.shell{width:calc(100% - 32px)}.js #menu{font-size:0;gap:0;width:32px}.byline{font-size:12px}}
+@media print{
+ :root,:root[data-mode=dark]{--bg:white;--text:#111;--ink:black;--sub:#333;--rule:#aaa;--base:11pt;--adjust:0px!important;--accent:#552a21}
+ .shell{width:auto}
+ header,.landscape,nav,.js nav.open,.back,#shade{display:none}
+ .hero{min-height:0;padding:0}.intro{padding:0 0 16pt}.layout{display:block;padding:18pt 0}
+ h1{font-size:26pt}h2,h3,.step{break-after:avoid}
+ section+section{margin-top:1.6em;padding-top:1.35em}
+ p{orphans:3;widows:3}.months,li,footer{break-inside:avoid}
+}
+
+.homes{display:inline-flex;align-items:center;gap:17px}
+.homes a{display:inline-flex;align-items:center;gap:3px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--stone);white-space:nowrap}
+.homes a:after{content:"↗";font:14px/1 Arial,sans-serif;color:var(--accent)}
+.homes a:hover{color:var(--accent);text-decoration-color:currentColor}
+footer .homes{margin-left:14px;font-size:13px}
+@media(max-width:650px){.homes{gap:11px}.byline>span+span{margin-left:10px;padding-left:10px}.byline>span+span:before{height:12px}.byline{font-size:12.5px}}
+@media(max-width:400px){.byline>span+span{margin-left:7px;padding-left:7px}.byline{font-size:12px}.homes{gap:7px}.homes a{gap:1px}.homes a:after{font-size:12px}}
+@media(max-width:354px){.byline>span:last-child{flex-basis:100%;padding:0;margin:2px 0 0}.byline>span:last-child:before{display:none}footer .homes{display:flex;margin:8px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#preface">跳到正文</a>
+<header>
+  <div class="shell bar">
+    <a href="#top" class="brand" aria-label="AI 科研指南，返回页首">
+      <svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="23.8" cy="7.8" r="5.2" fill="var(--sun)" stroke="none"/>
+        <path d="M4 17 13 4l7 10 3-3 8 7M11 7l1.3 4.1L15 9"/>
+        <path d="M2 16c6 0 11 1.5 16 5 5-3.5 10-5 16-5v9c-6 0-11 1.2-16 4-5-2.8-10-4-16-4ZM18 21v8" fill="var(--bg)"/>
+      </svg>
+      <span>AI 科研指南</span>
+    </a>
+    <div class="tools">
+      <div class="size">
+        <button id="smaller" aria-label="缩小字号" title="缩小字号">A<span>−</span></button>
+        <button id="larger" aria-label="放大字号" title="放大字号">A<span>+</span></button>
+      </div>
+      <button id="theme" aria-label="切换夜间阅读" title="切换夜间阅读">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.6 14a8.9 8.9 0 0 1-10.7-10.7A9 9 0 1 0 20.6 14Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20m0-16-1.6 1.6M5.6 18.4 4 20"/></svg>
+      </button>
+      <button id="menu" aria-label="打开目录" aria-controls="toc" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.7M3 12h.7M3 18h.7"/></svg>目录
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main class="shell">
+  <div class="hero">
+    <div class="intro">
+      <div class="kicker">从 0 到第一篇顶会</div>
+      <h1>大一本科生<wbr><span>AI</span>顶会指南</h1>
+      <div class="byline"><span>原作者 <b>qiyang</b></span><span class="homes"><a href="https://www.xiaohongshu.com/user/profile/67762a48000000001801e414" target="_blank" rel="noopener noreferrer" title="小红书号 IamYQY" aria-label="小红书，IamYQY">小红书</a><a href="https://www.qiyangyao.com/" target="_blank" rel="noopener noreferrer">个人主页</a></span><span>仅供学习交流</span></div>
+    </div>
+    <svg class="landscape" aria-hidden="true" viewBox="0 0 530 224" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="cut" patternUnits="userSpaceOnUse" width="5.5" height="7" patternTransform="rotate(-32)">
+          <path d="M1 0v7M4 0v7" stroke="var(--level)" stroke-width=".85" fill="none"/>
+        </pattern>
+        <pattern id="mist" patternUnits="userSpaceOnUse" width="7" height="4">
+          <path d="M0 1h7" stroke="var(--level)" stroke-width=".65" fill="none"/>
+        </pattern>
+        <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".27" stop-color="white"/></linearGradient>
+        <mask id="left"><path fill="url(#fade)" d="M0 0h530v224H0z"/></mask>
+        <path id="ridge" d="M35 228 98 197 112 194 152 165 165 162 178 153 188 154 198 140 224 133 240 115 247 114 260 103 266 101 276 88 291 87 297 77 309 70 323 51 329 48 337 57 341 68 359 80 372 98 390 111 409 135 417 134 436 149 466 151 530 203 530 230Z"/>
+        <path id="rock" d="M329 48 337 57 341 68 359 80 372 98 390 111 409 135 417 134 436 149 466 151 530 203 530 225 416 225 387 193 364 172 378 176 360 152 349 126 355 128 341 101 335 99 331 78 324 74 328 67Z"/>
+        <path id="bird" d="M-10 -2Q-3 -2 0 3Q3 -4 11 -5Q4 -2 0 5Q-3 0 -10 -2"/>
+        <path id="fir" d="m0 0-3 11 2-1-5 11 3-1-5 10 3-1-6 12 4-2-6 12 12-3v9h2v-9l12 3-6-12 4 2-7-13 4 2-6-11 4 2-5-11 2 1Z"/>
+      </defs>
+      <g mask="url(#left)" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="410" cy="85" r="54" fill="var(--sun)"/>
+        <g stroke="var(--bg)" stroke-width="1.35"><path d="M356 92h108M367 97h118M375 102h105M354 109h120M358 117h112M358 127h112"/></g>
+        <path d="M87 99h64m-27-6h61m-25 6h17m24-34h51m-31-5h44m-157 72h-50m346-72h121m-72-5h54M385 97h135m-84 6h65M94 144h52" stroke="var(--stone)" opacity=".83" fill="none"/>
+        <g fill="var(--ink)"><use href="#bird" transform="translate(192 75) rotate(-6) scale(.95)"/><use href="#bird" transform="translate(213 85) rotate(9) scale(.64)"/><use href="#bird" transform="translate(172 86) scale(.52)"/></g>
+        <path d="M0 157 36 147 61 144 86 126 102 123 128 109 151 125 163 121 177 129 206 104 217 103 225 96 243 109 272 118 348 136 377 124 394 124 417 112 436 125 478 84 501 103 519 93 530 94V225H0Z" fill="var(--tint)"/>
+        <path d="M22 185l72-42 14 1 17-14 12 12 11-1 31 16 46-61-6 14 16-3 15 22 41 39 138-37 49-47-8 20 8-6 17 19 22-16 13 13v111H22Z" fill="url(#mist)" opacity=".65"/>
+        <path d="M0 190 44 173 69 170 120 145 135 156 159 138 172 145 195 139 220 150 336 173 390 158 412 129 423 129 432 115 455 136 482 123 495 126 509 108 530 104V225H0Z" fill="var(--stone)" opacity=".78"/>
+        <use href="#ridge" fill="var(--bg)" stroke="var(--level)" stroke-width="1.2"/>
+        <use href="#rock" fill="var(--stone)"/><use href="#rock" fill="url(#cut)"/>
+        <path fill="var(--level)" d="M329 49 337 58 341 69 352 77 354 88 365 100 362 102 383 121 376 120 397 151 381 136 365 112 360 111 352 96 347 95 338 72 333 68 330 61ZM274 103l11-13 9-2-7 11-11 4-15 18ZM207 139l16-5 20-17-9 15-8 2-20 19 9-14-29 23Z"/>
+        <path d="M328 54l-14 31-10 10-3 12-19 10-22 32 17-18-4 12-44 43 15-27-41 44 32-41 16-12 8-14 13-9 13-18 9-3 8-14 9-8ZM319 97l5-17 4 6 4 17 7 8 12 22-12-9 14 32-18-15-7-21-6-1-8 10 7-18-3-4-13 18-10 2-31 43 9-23 12-12 9-18Z" fill="url(#cut)"/>
+        <g fill="none" stroke="var(--level)" stroke-width="1.1"><path d="m307 76-7 11-10 7-12 19-11 6-22 27-17 10-14 15m59-78-6 12-21 20-4 9-17 9m85-50-8 17-13 5-9 14m34-30-8 14-1 12-23 31m37-34-13 28-13 13-19 27m55-74 7 20 9 12 8 20m-29-49-7 26-12 10-12 23m64-91 17 20 9 6 21 25m-194 15-16 18-15 8m51-11-14 19-16 10"/></g>
+        <path d="M149 208c61-14 96-14 140-35 26-12 59-10 80-16 38-11 63-4 92-27l13 2 56-26v119H80Z" fill="var(--tint)"/>
+        <path d="M95 219c107-22 143-22 222-45 38-11 88-9 139-35l30-4 44-20v111H92Z" fill="url(#mist)"/>
+        <path d="M0 197 63 184 99 161 117 153 147 170 158 168 191 180 241 190 290 211 347 225H0Z" fill="var(--stone)"/>
+        <path d="M0 210 58 198 117 153 136 174 151 176 186 197 224 203 284 225H0Z" fill="url(#cut)"/>
+        <path d="M166 225c58-3 99-27 155-35 66-9 91-6 127-24 27-13 64-12 82-30v89Z" fill="var(--stone)"/>
+        <g fill="var(--level)">
+          <path d="M244 225c40-10 89-12 126-26s68-16 91-31 47-10 69-27v84Zm-244-8 65-13 11-5 36-4 35 10 23 1 62 19H0Z"/>
+          <use href="#fir" transform="translate(514 87) scale(1.26)"/><use href="#fir" transform="translate(495 112) scale(.95)"/><use href="#fir" transform="translate(472 127) scale(.8)"/><use href="#fir" transform="translate(456 142) scale(.66)"/><use href="#fir" transform="translate(446 154) scale(.52)"/><use href="#fir" transform="translate(414 158) scale(.53)"/><use href="#fir" transform="translate(405 168) scale(.4)"/>
+          <use href="#fir" transform="translate(98 148) scale(.93)"/><use href="#fir" transform="translate(79 171) scale(.62)"/><use href="#fir" transform="translate(115 166) scale(.63)"/><use href="#fir" transform="translate(139 179) scale(.55)"/><use href="#fir" transform="translate(155 189) scale(.38)"/>
+        </g>
+        <g stroke="var(--bg)" stroke-width=".9" fill="none" opacity=".7"><path d="M355 215q23-7 42-9m-11-6q23-6 43-8m-69 27q42-11 91-12m-28-9q33-3 62-17m-28 19 63-15m-89 32q32 0 71-14M99 208l55 10m-70-5h26m-70 6h95"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="layout">
+    <div id="shade" hidden></div>
+    <nav aria-label="文章目录" id="toc">
+      <div class="navtitle"><span>目录</span><button id="close" aria-label="关闭目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+      <ol><li><div><a data-num="01" href="#preface">前言</a></div></li>
+<li><div><a data-num="02" href="#before-you-start">开始之前：你真正需要什么</a><button aria-label="展开开始之前：你真正需要什么的小节" aria-controls="toc-before-you-start" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></div><ul id="toc-before-you-start" hidden><li><a href="#basics">数学和编程基础</a></li><li><a href="#mentor">导师</a></li><li><a href="#compute">算力</a></li><li><a href="#time">时间</a></li></ul></li>
+<li><div><a data-num="03" href="#conferences">选择会议与时间线</a><button aria-label="展开选择会议与时间线的小节" aria-controls="toc-conferences" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></div><ul id="toc-conferences" hidden><li><a href="#difficulty">顶会并不比别的会更难</a></li><li><a href="#deadlines">主要会议的大致投递时间</a></li></ul></li>
+<li><div><a data-num="04" href="#topic">选题</a><button aria-label="展开选题的小节" aria-controls="toc-topic" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></div><ul id="toc-topic" hidden><li><a href="#llm-map">一张粗略的LLM研究地图</a></li><li><a href="#principles">选题的几个原则</a></li></ul></li>
+<li><div><a data-num="05" href="#research">做研究</a></div></li>
+<li><div><a data-num="06" href="#how-to-research">如何做研究</a><button aria-label="展开如何做研究的小节" aria-controls="toc-how-to-research" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></div><ul id="toc-how-to-research" hidden><li><a href="#example">从模仿一篇好工作起步</a></li><li><a href="#reading">研究指南推荐</a></li><li><a href="#presentation">写作与画图</a></li><li><a href="#writing">写作</a></li><li><a href="#figures">画图</a></li></ul></li>
+<li><div><a data-num="07" href="#rebuttal">Rebuttal</a></div></li></ol>
+    </nav>
+    <article aria-label="大一本科生AI顶会指南"><section aria-labelledby="preface">
+<h2 id="preface" data-num="01">前言</h2>
+<p>这份指南的目标是让一个有志于AI research的人，迈出从0到第一篇顶会的第一步。事实上，发出第一篇顶会仍然距离成为一个优秀的研究者有相当远的距离；且顶会论文与很强的科研能力之间并没有必然的联系。然而总体而言，尤其是在2026年底而言，以发表一篇顶会论文作为研究起步阶段的目标是合理、可行、且有价值的。一方面能对如何做研究有相对广泛、整体、端到端的理解；另一方面是尽可能在AI顶会全面崩溃前（也许就是半年到一年后的事），为个人积累一定的credibility。</p>
+<p>但对于如何实现从0到顶会，目前还没有一份相对完整的指南。过往AI research相关信息和指南往往分散在许多不同之处，包括小红书、知乎、X中零散的帖子，以及许多研究者的博客，且往往聚焦于研究的某一方面（如研究品味、如何写作等），假设的读者也常是有一定基础的研究者；另一方面，过往研究能力的培养，具体来说，发第一篇顶会，往往是在本科/phd初 在研究组中进行的，然而这类培养依赖于大量know-how的非体系化的培养，且极依赖于导师、体系等因素，并不能让每个有志的入门者都能得到相同程度的指导、知识、和机会。因而，一篇公开的、相对全面的从0到顶会的研究指南对于入门者来说是非常有价值的。</p>
+<p>本指南将假设读者对ai research毫无理解。即使名称是“大一本科生AI顶会指南”，这份指南旨在让下至15岁的高中生，上至100岁的退休老人，都有能力发出一篇对世界有真实价值的AI顶会。至2026年底，本指南作者还是一名大一本科生，但侥幸在本科入学前以独立作者发表了一篇被NeurIPS E&amp;D录用的论文。本指南分享的只是作者有限的见解，如有错误恳请指正。</p>
+</section>
+<section aria-labelledby="before-you-start">
+<h2 id="before-you-start" data-num="02">开始之前：你真正需要什么</h2>
+<p>有些反直觉的是，发表你的第一篇顶会，必需的prerequisite(前置条件)并没有你想象的那么多。真正的限制条件只是<strong>时间</strong>和一定的<strong>预算</strong>。在2026年底，过往作为重要条件的导师和数学、编程基础，在当下完全可以被20-100美元/月的AI订阅所代替。然而，需要注意的是这只局限于“发第一篇顶会”这一目标。本指南的目的是使读者理解达到研究路上第一个milestone所需要的最少条件，然而要想达到一流的研究水平，好的导师和扎实的数学、编程仍然是必不可少的。</p>
+<h3 id="basics">数学和编程基础</h3>
+<p>数学和编程基础不是开始做research的blocker，但建议至少达到中国高一学生水平。许多需要的数学可以在做research期间同步理解，就“发第一篇顶会”这一目标而言，你甚至只需要会加减乘除。当然，数学和编程肯定是做好的研究不可不会的。</p>
+<h3 id="mentor">导师</h3>
+<p>至少是20美元一个月的AI subscription，免费AI不可取。20美元一个月的AI subscription会成为你研究道路上/人生里ROI最高的一件事；假如你的有效用量能到200美元的档位，那200美元一个月的AI subscription会成为你研究道路上ROI最高的一件事。</p>
+<p>有真人导师也许更好，但对于从0开始初期研究者来说，找到愿意投入时间的professor很难（主要是因为初期研究者自身水平太差，往往也合作效果不好，不值得professor投入时间）；找到愿意mentor的心善researcher也需要运气；假如目标是立刻开始做研究，导师并不成为blocker（阻碍），但是在做研究的过程中假如有合适的合作，当然也是很好的。</p>
+<h3 id="compute">算力</h3>
+<p>建议至少准备3000元人民币作为AI subscription，api，gpu（可选）的潜在预算。尽可能选用便宜的实验方式。不铺张浪费资源。</p>
+<h3 id="time">时间</h3>
+<p>总时长至少3-6个月，每周至少投入30小时（一周六天，每天投入五小时）。发第一篇顶会的最重要的限制因素是时间，人需要时间来理解、思考、做判断。除非你只是想AI vibe出来一堆paper进去抽奖（指几乎没有人类监督和参与，直接让AI做research生成论文投会议），但这就不叫科研了，因此不在本指南讨论范围内。一般来说，先花1-2个月大概理解领域、选题、思考自己想解决什么问题；再花1-2个月做具体实验，分析实验结果、思考结论；最后花1-2个月进行思考和论文写作，是一个比较常规的节奏，但具体速度也因人而异。</p>
+</section>
+<section aria-labelledby="conferences">
+<h2 id="conferences" data-num="03">选择会议与时间线</h2>
+<p class="draft">to be written...</p>
+<p>下定决心开始做研究后，你最先应该做的事是选择一个计划投递的会议。一方面，deadline（截止日）将成为你做研究的一大驱动力；另一方面，以投递目标会议为标准，大致对齐你自己研究的进展和产出水平，也能帮助你做出更好的工作。</p>
+<h3 id="difficulty">顶会并不比别的会更难</h3>
+<p>一个曾经也许是正确的想法是：你不应该在研究最开始就将顶会作为目标，而是应该先从比如workshop、非顶级会议开始积累研究经验，并在更成熟时投递顶会。</p>
+<p>然而在2026年底，这个想法可能并不那么正确了。顶会收录的并不仅仅是那些非常重要的、影响深远（杰出）的paper，而是由大量有一定价值、值得讨论的（良好-优秀）论文组成。各大顶会的论文录用率总体都在20%-25%左右。考虑到当今autoresearch（AI自动科研）下大量低质量灌水、AI paper的投递数量（大约算总投稿量的1/4--1/2），你的研究只需要在剩下约(1/2--3/4)认真完成的研究中达到平均线水平，便很有机会中稿。而通过3-6个月持之以恒的努力，产出一个达到平均质量的研究是非常可行的（尤其是在一些领域）。</p>
+<p>当你的研究达到平均水平，最终是否能够中稿，往往更取决于你分配到的审稿人（也就是运气），许多出色的研究甚至由于分配到的审稿人不佳，受到会议拒稿。因而，当你产出一篇还不错的研究，就已经具备了“抽奖”的资格，接下来是否中稿就看你运气好不好了。</p>
+<p>与顶会相对的其他会议、workshop，在中稿率上也许并差不了多少。而以顶会为目标会驱使你做出更好的研究，并在一开始就将对自己研究的要求与一流的研究对齐，另外，中一篇顶会的收益也远比一篇普通会议/workshop poster 更高。</p>
+<p>假如质量过关的论文被一个会议拒绝，将其转投到下一个会议仍然有相当好的中稿机会。论文质量达到borderline后，是否中稿与论文本身实际上并没有特别大的联系。</p>
+<h3 id="deadlines">主要会议的大致投递时间</h3>
+<p>以下是一些值得参考的顶会和投稿截止时间，读者可以根据自身情况选择deadline，假如26年10月完全从0开始研究，不建议投递27年1月的ICML，更适合投递的是27年3月的COLM：</p>
+<div class="months">
+<div><span><b>ICML</b> 1月</span><i hidden>　</i><span><b>NeurIPS</b> 5月</span><i hidden>　</i><span><b>ICLR</b> 9月</span></div>
+<div><span><b>AAAI</b> 7月</span><i hidden>　</i><span><b>ACL</b> 1月</span><i hidden>　</i><span><b>EMNLP</b> 5月</span></div>
+<div><span><b>NAACL</b> 10月</span><i hidden>　</i><span><b>CVPR</b> 11月</span><i hidden>　</i><span><b>COLM</b> 3月</span></div>
+</div>
+</section>
+<section aria-labelledby="topic">
+<h2 id="topic" data-num="04">选题</h2>
+<p>选择好计划投递的会议后，接下来要做的就是选择研究方向。本指南将主要介绍LLM相关的研究方向，其他方向作者了解的并不是特别深；假如读者想了解更多，可以咨询自己的AI。事实上，选题这一步本身就非常适合和AI一起brainstorming：先由AI帮你大致了解领域全貌，再结合自身情况做最终的选择。</p>
+<h3 id="llm-map">一张粗略的LLM研究地图</h3>
+<p>本指南以目前的语言模型（LLM）为例，给出一张非常粗略的地图。需要说明的是，学术上的分类远比这复杂。就当下而言，主要的研究方向大致有这些：预训练（pre-training）、后训练（post-training）与强化学习（RL）、infra（训练、推理基础设施）、对齐与安全（alignment &amp; safety），以及评测（evaluation）、可解释性（interpretability）等。</p>
+<p><strong>预训练：</strong> 在2026年底，预训练的门槛已经非常高，对于大部分研究者来说起步较难。但假如你有很高的数学天赋（假如你还不确定自己有没有天赋，就可以视作没天赋），或对抽象的东西有较好的理解，可以考虑这一方向。即使没有大量算力，预训练中仍然存在许多值得研究的小切入点，如注意力机制（attention）、分词（tokenization）等；但总体而言，对大部分读者来说，以发第一篇顶会为目标，这并不是一个特别理想的选择。但假如非常感兴趣，以workshop作为目标，或者先贡献开源项目，都是很好的选择。</p>
+<p><strong>后训练与RL：</strong> 目前最火的方向之一，机会也相对较多。与预训练相比，它对数学和抽象思维这类更依赖天赋的能力要求没有那么高。算法上的创新也许能发paper，但现在大部分算法上的创新其实相较于经典方法都没有特别大提升，也并不一定会被真实使用。造RL环境（RL environment）是一个热门的切入点，然而需要注意的是，做environment对工程能力的要求并不低，并不一定符合本指南定义的“0基础”。除此之外，post-training中也还有许多想法值得去做。</p>
+<p><strong>Agent：</strong> 一个相对适合起步的方向。整个领域generally好发paper？？... 但对新手来说也是个不错的选择。在做这个方向的同时要牢记自己的目的：获得初步的科研训练和投顶会。因为做agent对长期科研水平、品位的积累帮助不算特别大。但相对而言入门是最友好的。</p>
+<p><strong>对齐与安全：</strong> 这是一个偏empirical（经验性实验）的方向。假如你喜欢做实验，不喜欢特别多理论，并且相信AGI过几年就会到来，或者担心ai会毁灭世界，那么就非常推荐你去做alignment。alignment内部方向也有很多，许多方向适合学界（如多语言对齐coding switching、语言模型输出的homogenous趋势），有些方向更与业界相关（如weak to strong generalization、scalable oversight）。alignment内部的有些领域是比较好发paper的。但值得注意的是，26年底，就中国而言，有alignment相关岗位的公司可以算是非常少。alignment在中国对口的team大概率算在post-training。（但也有某校学生先alignment水出来citation再世界模型创业融资数亿的先例，本指南认为这种行为并不值得效仿...）</p>
+<h3 id="principles">选题的几个原则</h3>
+<p><strong>想想你想做什么。</strong> 做这篇研究究竟主要是为了发出一篇文章，还是作为你进入业界的起点，还是作为你进入学术领域的起点。不同目的选择的题目也不同。为了发文章就尽可能选热点、做起来简单的方向；为了业界就研究工业界关心的问题，假想在面试中，你做的研究能否让对方觉得印象深刻和有价值；为了学术就思考你认为未来3-5年重要的方向，然后做第一步。</p>
+<p><strong>想想你自己什么水平。</strong> 想一想你对哪些方面比较擅长，对哪些方向有热情，以及你目前的知识和拥有的资源。可以让ai来帮助你评估一下自己的情况。</p>
+<p><strong>先选大领域，再梳理scope。</strong> 先选定一个大的领域，再把这个领域中大家都在研究什么大致整理出来（这一步也适合和AI一起完成）。</p>
+<p><strong>选重要的问题。</strong> 尽可能选择重要的问题，或重要问题之下的子问题，而不是拍脑袋选一个也许并没有多少人关注的问题（当然都要在你能力范围内）。需要注意的是：重要的问题并不等于当下热门的问题，热门的问题有时过三个月就再也没人关心。当然，假如每个读者都遵循这一原则选题，未来的竞争也许会更加激烈，但这并不影响它是正确的原则。</p>
+</section>
+<section aria-labelledby="research">
+<h2 id="research" data-num="05">做研究</h2>
+<p class="subtitle">从模仿一篇好工作开始</p>
+</section>
+<section aria-labelledby="how-to-research">
+<h2 id="how-to-research" data-num="06">如何做研究</h2>
+<p>关于如何做研究，实际上已经有了非常多的指南。作者本人的水平也不足以写出一份真正的研究指南，因而以下只能算是一些值得参考的思路。我个人的思路也许对产出你的第一篇工作有些帮助。但思来想去，还是直接为读者推荐一些成熟研究者的研究指南更好。</p>
+<h3 id="example">从模仿一篇好工作起步</h3>
+<p>非常容易就能想到，就产出你的第一篇AI顶会论文而言，非常好的一种策略是模仿一篇已经被顶会录用的工作。就像小学生、初中生刚开始学语文、英语时的写作往往也是从模仿、仿写开始。</p>
+<p>好的工作有哪些特点？好的工作往往要有独特的发现，足够严谨、科学的实验，和流畅、清晰的写作。如何找到好的工作？他们往往是顶会里的spotlight、oral、或best paper，及高引文章。因此，对于并不一定能很好辨别论文质量的初学者而言，从近几年顶会的best paper、oral、spotlight，以及过去的经典、高引论文中选择自己较为感兴趣的方向和领域，并思考、尝试模仿这篇工作，进行新的探索和研究，是一个相对好的，有机会产出不错论文的途径（尤其对于你的第一篇文章）。</p>
+<p>你可以仔细研究：他们的工作是如何开展的？每个部分是如何组织在一起的？实验是怎么设计的、用了哪些数据、分别想要证明什么？（这些问题当然也可以直接问AI，这里只是方向上的建议。）在此研究基础上，你可以做一个相似领域或相近方向的工作。被会议录用的文章总是有迹可循的，而被精选的论文往往在各项标准上都更符合会议的预期。朝着正确的方向努力、模仿，总能提高你第一篇文章的成功率。</p>
+<h3 id="reading">研究指南推荐</h3>
+<p>作者的能力并不足以发表什么高见，小红书等平台上的帖子也分布得有些杂。因而作者选了一些非常经典的研究指南/博客，建议读者在开始科研前把这些文章都读一遍（直接翻译至中文即可）。研究过程中假如遇到什么困难，也可以时常翻阅这些文章。</p>
+<ul class="reading">
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.cs.virginia.edu/~robins/YouAndYourResearch.html"><span><b>Richard Hamming</b>，You and Your Research</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://paulgraham.com/greatwork.html"><span><b>Paul Graham</b>，How to Do Great Work</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="http://joschu.net/blog/opinionated-guide-ml-research.html"><span><b>John Schulman</b>，An Opinionated Guide to ML Research</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://cs.stanford.edu/~jsteinhardt/ResearchasaStochasticDecisionProcess.html"><span><b>Jacob Steinhardt</b>，Research as a Stochastic Decision Process</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://karpathy.github.io/2016/09/07/phd/"><span><b>Andrej Karpathy</b>，A Survival Guide to a PhD</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.alignmentforum.org/posts/dZFpEdKyb9Bf4xYn7/tips-for-empirical-alignment-research"><span><b>Ethan Perez</b>，Tips for Empirical Alignment Research</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://forum.effectivealtruism.org/posts/puEjjCAHkbrLz8nbc/my-research-process-understanding-and-cultivating-research"><span><b>Neel Nanda</b>　Understanding and Cultivating Research Taste</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/zibuyu/research_tao"><span><b>刘知远</b>，NLP研究入门之道</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
+</ul>
+<h3 id="presentation">写作与画图</h3>
+<p>研究主体（核心的实验、创新）做完后，接下来要做的就是写作和画图。对于顶会论文来说，写作与画图的思路、规范也都是有迹可循的，因而对于入门者来说，继续模仿已被顶会录用的好工作，也能帮助你产出一篇更可能被顶会录用的文章。</p>
+<h3 id="writing">写作</h3>
+<p>请你人工完成论文初稿写作，即使你的语言比较粗糙也没有关系。假如你的母语是中文，先用中文也无妨。人工完成初稿的目的在于由你自己理清论文的逻辑，即使后续用AI优化，也能尽可能保留你的原意。</p>
+<p>写作的重要性常常被入门者低估。一篇非常好的论文，往往是研究有意义、写作好、做的扎实的；而即使执行一般，但是写作好、有新意，也仍然是一篇过得去，可被录用的论文。不过缺乏novelty的文章似乎写作也写不出什么花来。因而建议你读一读前面作者推荐的文章，想想独特的，有价值的，你想做的东西。关于许多写作的具体执行，网上也有许多值得参考的资料，直接问anthropic，openai的模型也绝对足以达到符合顶会要求的水平了。</p>
+<p>排版可以直接用AI在会议的latex模板上排。coding agent可以直接写latex。</p>
+<h3 id="figures">画图</h3>
+<p>尽管对于大部分研究者来说是，这已经是一项常识，作者仍要提醒下广大读者，务必在论文的第一页或第二页附上一张尺寸较大的，呈现论文核心（你的发现？你的method？）的总览图。假如没有这个，你的文章大概率会给审稿人留下负面的第一印象。</p>
+<p>第一张总览大图是最重要的。画图的重要之处在于让读者只读你的摘要和大图就能大致理解你的研究在做什么。以这个为目标，基本产出的图就没太大问题。也可以问一个你的朋友，单看这张图是否理解研究在做什么。</p>
+<p>画图的方法有很多，可以上小红书学一下。</p>
+</section>
+<section aria-labelledby="rebuttal">
+<h2 id="rebuttal" data-num="07">Rebuttal</h2>
+<p>恭喜你，假如你成功提交了论文，并且没有被desk reject（直接拒绝），获得了reviewer分数，开启了rebuttal的环节，那么你的研究之路已经算是迈出了非常扎实的一步。无论后续结果如何，你都大概率已经在正轨上了。</p>
+<p>作者关于rebuttal的步骤建议，从第一步开始往后执行：</p>
+<p class="step"><strong>1. 到小红书搜该会议审稿人、area chair、senior area chair，program chair的帖子，加入相关讨论群，大致看下rebuttal前总体的出分情况。</strong></p>
+<p>假如自己的分数在borderline区间 or 更高，就非常有rebuttal的必要和中稿的机会，假如分数显著低于rebuttal前的borderline，如平均分低了1分，就更适合转投下一个会议（别灰心！）。</p>
+<p>但假如获得极端的低分如（111，222），那么你就该反思下是否没有投入足够多的精力，没有真正在做研究，或者没有遵循许多本指南的建议，但也许你在科研这方面的能力确实有欠缺（那么就考虑做点别的事吧）。作者相信，假如你遵循本指南的建议，并且投入足够的精力，你的分数大概率至少能落在borderline区间。</p>
+<p class="step"><strong>2. 确认你的分数值得rebuttal后，找出那篇做research时你模仿的文章。</strong></p>
+<p>在谷歌上搜索他的标题+openreview，你大概率就能找到他当时的rebuttal记录。同时找出1-2篇best paper、oral的rebuttal记录作为参考也是非常好的。</p>
+<p>作者个人认为，许多oral文章成为oral，有部分原因是他们rebuttal做的很好，向审稿人呈现出了自己的commitment和对这篇研究认真的态度。因而，总体而言，模仿他们的rebuttal，大概率也能帮助你让你的审稿人更喜欢你的文章，更愿意录用你的文章。</p>
+<p class="step"><strong>3. 决定要补的实验、要解决的问题。</strong></p>
+<p>在当今广泛AI辅助审稿的环境下，许多审稿人提及的问题并不是真正核心的问题，只是一些ai提了因此他们也抄上去的问题。</p>
+<p>rebuttal的最终目的是说服你的area chair做决定，普通reviewer的提分只是一部分。因而你应该思考rebuttal核心聚焦的应该是什么，你要说服审稿人什么，而不是将精力分散在许多不重要的点上。你在写paper的时候实际上也可以提前埋坑，埋一些你当时懒得做，有些不痛不痒的limitation，问题，等reviewer提出。然后在他们提出后再用你早已想好的方案、思路解决，也能更高效地体现出你论文质量的提升、显示rebuttal的作用、你的诚恳和态度，让他们倾向于录用你。</p>
+<p class="step"><strong>4. 写rebuttal的时候去小红书搜搜攻略吧。</strong></p>
+<p class="step"><strong>5. 假如你的分数在borderline or 偏上，撰写rebuttal的时候都可以写 we will xxx in our camera-ready version，</strong> 这能对reviewer起到一个积极暗示的作用，让他们设想你的paper被录用，又或者是暗示你有大佬后台肯定能中稿？？？（开玩笑的.... 但说不定有）</p>
+<p class="step"><strong>6. 每个rebuttal的开头都要thank you for xxxx。</strong> 所有reviewer给过回复后，发一个简短的 thank you note to reviewers &amp; ac，感谢下他们帮自己提升研究。也有机会提高审稿人对文章的好感（至少我看到的不少oral文章rebuttal都是这么做的）。</p>
+</section></article>
+  </div>
+  <footer><div><strong>原作者 <span>qiyang</span></strong> <span class="homes"><a href="https://www.xiaohongshu.com/user/profile/67762a48000000001801e414" target="_blank" rel="noopener noreferrer">小红书 @IamYQY</a><a href="https://www.qiyangyao.com/" target="_blank" rel="noopener noreferrer">个人主页</a></span><p>本文根据原文截图整理，版权归原作者所有，仅供学习交流。</p></div>
+    <a class="back" href="#top">回到顶部 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+</main>
+<script>
+const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const theme=one('#theme'),toc=one('#toc'),menu=one('#menu'),closeMenu=one('#close'),shade=one('#shade'),wide=matchMedia('(min-width:901px)');
+const sections=all('article h2,article h3'), links=all('#toc a');
+const progress=one('.progress'), smaller=one('#smaller'), larger=one('#larger');
+let adjust=Number(getPref('adjust'))||0,active=-1,scheduled=false;
+function syncMode(){
+ const label=root.dataset.mode==='dark'?'切换日间阅读':'切换夜间阅读';
+ theme.title=label;theme.setAttribute('aria-label',label);
+}
+theme.onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';save('mode',root.dataset.mode);syncMode()};
+function resizeText(delta){
+ const blocks=all('article p,article h2,article h3,article li,.months div'), top=one('header').offsetHeight+10;
+ const anchor=blocks.find(b=>b.getBoundingClientRect().bottom>=top);
+ const before=anchor?.getBoundingClientRect();
+ adjust=Math.min(6,Math.max(-2,adjust+delta));
+ root.style.setProperty('--adjust',adjust+'px');
+ smaller.disabled=adjust<=-2;larger.disabled=adjust>=6;
+ if(delta){
+  save('adjust',adjust);
+  if(anchor&&scrollY>one('.hero').offsetHeight){
+   const after=anchor.getBoundingClientRect();
+   const fraction=Math.max(0,Math.min(1,(top-before.top)/before.height));
+   window.scrollBy(0,after.top-before.top+fraction*(after.height-before.height));
+  }
+ }
+ queue();
+}
+smaller.onclick=()=>resizeText(-2);larger.onclick=()=>resizeText(2);
+function setGroup(button,show){
+ if(!button)return;
+ button.setAttribute('aria-expanded',String(show));
+ button.setAttribute('aria-label',(show?'收起':'展开')+button.previousElementSibling.textContent+'的小节');
+ document.getElementById(button.getAttribute('aria-controls')).hidden=!show;
+}
+all('#toc li button').forEach(b=>b.onclick=()=>setGroup(b,b.getAttribute('aria-expanded')!=='true'));
+function drawer(open,focus=true){
+ root.classList.toggle('drawer',open);toc.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));shade.hidden=!open;
+ if(!wide.matches&&open){
+  closeMenu.focus({preventScroll:true});
+  const current=toc.querySelector('a[aria-current]');
+  if(current)toc.scrollTop=Math.max(current.offsetTop+current.parentElement.offsetTop-110,0);
+ }else if(focus&&!wide.matches)menu.focus({preventScroll:true});
+}
+menu.onclick=()=>drawer(true);shade.onclick=closeMenu.onclick=()=>drawer(false);
+wide.addEventListener('change',()=>drawer(false,false));
+document.addEventListener('keydown',e=>{
+ if(!toc.classList.contains('open'))return;
+ if(e.key==='Escape')drawer(false);
+ if(e.key==='Tab'){
+  const items=all('nav button,nav a').filter(el=>el.getClientRects().length);
+  if(e.shiftKey&&document.activeElement===items[0]){items.at(-1).focus();e.preventDefault()}
+  else if(!e.shiftKey&&document.activeElement===items.at(-1)){items[0].focus();e.preventDefault()}
+ }
+});
+links.forEach(a=>a.addEventListener('click',()=>{
+ if(!wide.matches)drawer(false,false);
+ const dest=document.getElementById(a.hash.slice(1));
+ dest.tabIndex=-1;dest.focus({preventScroll:true});
+}));
+function update(){
+ scheduled=false;
+ const bottom=root.scrollHeight-innerHeight, cut=one('header').offsetHeight+60;
+ progress.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/(bottom||1)))+')';
+ let i=0;
+ for(let j=1;j<sections.length;j++){
+  if(sections[j].getBoundingClientRect().top>cut)break;
+  i=j;
+ }
+ if(scrollY>=bottom-2)i=sections.length-1;
+ if(active===i)return;
+ const prev=active<0?null:links[active].closest('ol>li');
+ active=i;
+ const link=links[i],group=link.closest('ol>li'),primary=group.querySelector('div>a');
+ links.forEach(a=>a.removeAttribute('aria-current'));
+ primary.setAttribute('aria-current',link===primary?'location':'true');
+ link.setAttribute('aria-current','location');
+ if(group!==prev){
+  if(prev)setGroup(prev.querySelector('button'),false);
+  setGroup(group.querySelector('button'),true);
+ }
+ if(wide.matches&&toc.scrollHeight>toc.clientHeight){
+  const rect=link.getBoundingClientRect(),area=toc.getBoundingClientRect();
+  if(rect.top<area.top||rect.bottom>area.bottom)toc.scrollTop+=rect.top-area.top-toc.clientHeight/3;
+ }
+}
+function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+syncMode();resizeText(0);
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+addEventListener('load',queue);addEventListener('hashchange',queue);
+</script>
+</body>
+</html>
