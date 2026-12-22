@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>心得书房 · 发现心得</title>
+<meta name="description" content="一个收集个人心得的线上书房。从自学、科研、写作到编程和成长，读亲历者的故事和方法。仅供学习交流。">
+<meta property="og:title" content="心得书房">
+<meta property="og:description" content="读不同作者的学习、科研、编程与成长心得。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2038%22%20width%3D%2240%22%20height%3D%2237%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%208q10%200%2017%206v21C13%2030%208%2029%202%2029Z%22%20fill%3D%22%2323735c%22%2F%3E%3Cpath%20d%3D%22M23%2014Q29%208%2040%208v21q-11%200-17%206Z%22%20fill%3D%22%23368269%22%2F%3E%3Cpath%20d%3D%22M22%2011Q26%204%2035%202v4c-5%20.7-9%202-13%205%22%20fill%3D%22%23d9814c%22%2F%3E%3Cpath%20d%3D%22M20%2011Q14%204%207%202v4q8%201%2013%205%22%20fill%3D%22%2366a18c%22%2F%3E%3Cpath%20d%3D%22M29%2012v12l3-3%203%201V10%22%20fill%3D%22%23f6cb89%22%2F%3E%3C%2Fsvg%3E">
+<script>
+const root=document.documentElement, storageKey='xinde:1:';
+function read(k,other){try{return JSON.parse(localStorage.getItem(storageKey+k))??other}catch{return other}}
+function write(k,v){try{localStorage.setItem(storageKey+k,JSON.stringify(v));return true}catch{return false}}
+root.dataset.mode=read("mode",matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+</script>
+<link rel="stylesheet" href="style.css">
+<script src="library.js" defer></script>
+<script src="covers.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <div class="shell bar">
+    <a href="#home" class="logo" aria-label="心得书房首页"><svg viewBox="0 0 42 38" width="40" height="37" fill="none" aria-hidden="true"><path d="M2 8q10 0 17 6v21C13 30 8 29 2 29Z" fill="#23735c"/><path d="M23 14Q29 8 40 8v21q-11 0-17 6Z" fill="#368269"/><path d="M22 11Q26 4 35 2v4c-5 .7-9 2-13 5" fill="#d9814c"/><path d="M20 11Q14 4 7 2v4q8 1 13 5" fill="#66a18c"/><path d="M29 12v12l3-3 3 1V10" fill="#f6cb89"/></svg>心得书房</a>
+    <nav aria-label="网站导航">
+      <a href="#home">发现心得</a>
+      <a href="#shelf">我的书架</a>
+      <a href="#contact">合作与联系</a>
+    </nav>
+    <div class="tools">
+      <label class="query"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" placeholder="搜索心得、作者、章节" aria-label="搜索心得、作者、章节" autocomplete="off" id="query"><kbd>/</kbd>
+      </label>
+      <button id="toggle" aria-label="切换夜间模式"></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main class="shell" id="main"><noscript>直接阅读<a href="../ai-guide.html">《大一本科生AI顶会指南》</a>。</noscript></main>
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="shell">
+    <h2 id="contact-title">合作与联系</h2>
+    <div class="invites"><a class="invitation" href="mailto:maxiaobing0518@foxmail.com?subject=%E3%80%90%E5%BF%83%E5%BE%97%E4%B9%A6%E6%88%BF%E3%80%91%E5%BF%83%E5%BE%97%E6%8E%A8%E8%8D%90&amp;body=%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E5%8E%9F%E4%BD%9C%E8%80%85%EF%BC%9A%0A%E6%8E%A8%E8%8D%90%E7%90%86%E7%94%B1%EF%BC%9A"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8q5-1 13 4v18q-6-5-13-4ZM29 8q-5-1-13 4v18q6-5 13-4Z"/><path d="M16 1v5M7 3l3 4m15-4-3 4"/></svg><strong>推荐心得<span aria-hidden="true"> ↗</span></strong><p>分享一篇好文章，附上原文链接和推荐理由。</p></a>
+<a class="invitation" href="mailto:maxiaobing0518@foxmail.com?subject=%E3%80%90%E5%BF%83%E5%BE%97%E4%B9%A6%E6%88%BF%E3%80%91%E4%BD%9C%E8%80%85%E5%90%88%E4%BD%9C&amp;body=%E7%BD%B2%E5%90%8D%EF%BC%9A%0A%E4%BD%9C%E5%93%81%E6%88%96%E9%80%89%E9%A2%98%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E7%9A%84%E5%90%88%E4%BD%9C%E6%96%B9%E5%BC%8F%EF%BC%9A"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32" aria-hidden="true"><path d="M23 16v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h10M12 15 25 2l5 5-13 13-7 2Zm9-9 5 5"/></svg><strong>作者合作<span aria-hidden="true"> ↗</span></strong><p>分享亲身经历，或授权书房收录你的作品。</p></a>
+<a class="invitation" href="mailto:maxiaobing0518@foxmail.com?subject=%E3%80%90%E5%BF%83%E5%BE%97%E4%B9%A6%E6%88%BF%E3%80%91%E7%BA%A0%E9%94%99%E4%B8%8E%E7%89%88%E6%9D%83&amp;body=%E6%96%87%E7%AB%A0%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E9%97%AE%E9%A2%98%E4%BD%8D%E7%BD%AE%EF%BC%9A%0A%E8%AF%B4%E6%98%8E%EF%BC%9A"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h22a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H14l-8 6v-6H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M16 9v5m0 4v.1"/></svg><strong>纠错与版权<span aria-hidden="true"> ↗</span></strong><p>发现文字、署名或版权问题，请附上具体位置。</p></a></div>
+    <div class="contact-line"><a href="mailto:maxiaobing0518@foxmail.com" title="给心得书房写信">maxiaobing0518@foxmail.com</a>
+    <button type="button" id="copy" aria-label="复制联系邮箱" title="复制联系邮箱"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2"/></svg></button></div>
+  </div>
+</section>
+<footer><div class="shell bottom"><a class="logo" href="#home"><svg viewBox="0 0 42 38" width="40" height="37" fill="none" aria-hidden="true"><path d="M2 8q10 0 17 6v21C13 30 8 29 2 29Z" fill="#23735c"/><path d="M23 14Q29 8 40 8v21q-11 0-17 6Z" fill="#368269"/><path d="M22 11Q26 4 35 2v4c-5 .7-9 2-13 5" fill="#d9814c"/><path d="M20 11Q14 4 7 2v4q8 1 13 5" fill="#66a18c"/><path d="M29 12v12l3-3 3 1V10" fill="#f6cb89"/></svg>心得书房</a><div>© 2026 心得书房<span>文章版权归原作者所有，仅供学习交流。</span></div><a href="#top" id="up">回到顶部 ↑</a></div></footer>
+<div id="toast" role="status"></div>
+</body>
+</html>

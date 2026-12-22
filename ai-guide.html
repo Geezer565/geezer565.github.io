@@ -15,7 +15,9 @@
 const root=document.documentElement, key="ai-guide-v1:";
 function getPref(k){try{return localStorage.getItem(key+k)}catch{}}
 function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
-root.dataset.mode=getPref('mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const shelfRead=(k,d)=>{try{return JSON.parse(localStorage.getItem('xinde:1:'+k))??d}catch{return d}};
+const shelfWrite=(k,v)=>{try{localStorage.setItem('xinde:1:'+k,JSON.stringify(v));return true}catch{return false}};
+root.dataset.mode=shelfRead('mode',null)||getPref('mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 root.style.setProperty('--adjust',(Number(getPref('adjust'))||0)+'px');
 root.classList.add('js');
 </script>
@@ -184,21 +186,27 @@ footer .homes{margin-left:14px;font-size:13px}
 @media(max-width:650px){.homes{gap:11px}.byline>span+span{margin-left:10px;padding-left:10px}.byline>span+span:before{height:12px}.byline{font-size:12.5px}}
 @media(max-width:400px){.byline>span+span{margin-left:7px;padding-left:7px}.byline{font-size:12px}.homes{gap:7px}.homes a{gap:1px}.homes a:after{font-size:12px}}
 @media(max-width:354px){.byline>span:last-child{flex-basis:100%;padding:0;margin:2px 0 0}.byline>span:last-child:before{display:none}footer .homes{display:flex;margin:8px 0}}
+#pin[aria-pressed=true] svg{fill:var(--accent);color:var(--accent)}
+.returnlink{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:30px;margin-top:3em;border-top:1px solid var(--rule);font-size:15px;color:var(--accent)}
+@media(max-width:390px){.tools button{width:31px}.js #menu{margin-left:3px;font-size:0;gap:0;width:30px}.brand{gap:5px}}
+@media(max-width:355px){.brand{font-size:14px}.brand svg{width:24px}.tools button{width:29px}.size{padding:0;margin:0}.size:after{display:none}}
+@media print{.returnlink{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#preface">跳到正文</a>
 <header>
   <div class="shell bar">
-    <a href="#top" class="brand" aria-label="AI 科研指南，返回页首">
+    <a href="./xinde/" class="brand" aria-label="返回心得书房">
       <svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
         <circle cx="23.8" cy="7.8" r="5.2" fill="var(--sun)" stroke="none"/>
         <path d="M4 17 13 4l7 10 3-3 8 7M11 7l1.3 4.1L15 9"/>
         <path d="M2 16c6 0 11 1.5 16 5 5-3.5 10-5 16-5v9c-6 0-11 1.2-16 4-5-2.8-10-4-16-4ZM18 21v8" fill="var(--bg)"/>
       </svg>
-      <span>AI 科研指南</span>
+      <span>心得书房</span>
     </a>
     <div class="tools">
+      <button id="pin" title="收藏" aria-label="收藏本篇" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.8L5 21V4a1 1 0 0 1 1-1Z"/></svg></button>
       <div class="size">
         <button id="smaller" aria-label="缩小字号" title="缩小字号">A<span>−</span></button>
         <button id="larger" aria-label="放大字号" title="放大字号">A<span>+</span></button>
@@ -377,7 +385,7 @@ footer .homes{margin-left:14px;font-size:13px}
 <p class="step"><strong>4. 写rebuttal的时候去小红书搜搜攻略吧。</strong></p>
 <p class="step"><strong>5. 假如你的分数在borderline or 偏上，撰写rebuttal的时候都可以写 we will xxx in our camera-ready version，</strong> 这能对reviewer起到一个积极暗示的作用，让他们设想你的paper被录用，又或者是暗示你有大佬后台肯定能中稿？？？（开玩笑的.... 但说不定有）</p>
 <p class="step"><strong>6. 每个rebuttal的开头都要thank you for xxxx。</strong> 所有reviewer给过回复后，发一个简短的 thank you note to reviewers &amp; ac，感谢下他们帮自己提升研究。也有机会提高审稿人对文章的好感（至少我看到的不少oral文章rebuttal都是这么做的）。</p>
-</section></article>
+</section><div class="returnlink"><a href="./xinde/">← 回到书房</a><a href="./xinde/#contact">合作与联系 ↗</a></div></article>
   </div>
   <footer><div><strong>原作者 <span>qiyang</span></strong> <span class="homes"><a href="https://www.xiaohongshu.com/user/profile/67762a48000000001801e414" target="_blank" rel="noopener noreferrer">小红书 @IamYQY</a><a href="https://www.qiyangyao.com/" target="_blank" rel="noopener noreferrer">个人主页</a></span><p>本文根据原文截图整理，版权归原作者所有，仅供学习交流。</p></div>
     <a class="back" href="#top">回到顶部 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
@@ -393,7 +401,7 @@ function syncMode(){
  const label=root.dataset.mode==='dark'?'切换日间阅读':'切换夜间阅读';
  theme.title=label;theme.setAttribute('aria-label',label);
 }
-theme.onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';save('mode',root.dataset.mode);syncMode()};
+theme.onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';save('mode',root.dataset.mode);shelfWrite('mode',root.dataset.mode);syncMode()};
 function resizeText(delta){
  const blocks=all('article p,article h2,article h3,article li,.months div'), top=one('header').offsetHeight+10;
  const anchor=blocks.find(b=>b.getBoundingClientRect().bottom>=top);
@@ -474,6 +482,35 @@ function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 syncMode();resizeText(0);
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
 addEventListener('load',queue);addEventListener('hashchange',queue);
+</script>
+<script>
+if(location.protocol==='file:')document.querySelectorAll('a[href^="./xinde/"]').forEach(a=>a.href=a.getAttribute('href').replace('xinde/','xinde/index.html'));
+const guideId='ai-guide',pin=document.querySelector('#pin');
+function syncPin(){
+ const marked=shelfRead('saved',[]).includes(guideId);
+ pin.setAttribute('aria-pressed',String(marked));
+ pin.title=marked?'取消收藏':'收藏本篇';pin.setAttribute('aria-label',pin.title);
+}
+pin.onclick=()=>{
+ const items=shelfRead('saved',[]);
+ const ok=shelfWrite('saved',items.includes(guideId)?items.filter(id=>id!==guideId):[guideId,...items]);
+ if(!ok)pin.title='当前浏览器无法保存';
+ syncPin();
+};
+syncPin();
+window.addEventListener('storage',syncPin);
+shelfWrite('recent',[guideId,...shelfRead('recent',[]).filter(id=>id!==guideId)].slice(0,80));
+const prior=shelfRead('progress-ai-guide',0);
+let resumeReady=false,delay;
+function rememberPosition(){
+ if(resumeReady)shelfWrite('progress-ai-guide',Math.min(1,Math.max(0,scrollY/Math.max(1,root.scrollHeight-innerHeight))));
+}
+addEventListener('load',()=>{
+ if(!location.hash&&prior>.02&&prior<.97&&scrollY===0)window.scrollTo(0,prior*(root.scrollHeight-innerHeight));
+ resumeReady=true;
+});
+addEventListener('scroll',()=>{clearTimeout(delay);delay=setTimeout(rememberPosition,200)},{passive:true});
+addEventListener('pagehide',rememberPosition);
 </script>
 </body>
 </html>
